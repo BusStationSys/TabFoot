@@ -57,3 +57,37 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use the `providedIn: 'root'` option for singleton services
 - Prefer the `@Service` decorator over `@Injectable({providedIn: 'root'})` for new singleton services (Angular v22+)
 - Use the `inject()` function instead of constructor injection
+
+## API Integration Requirements
+
+- Never invent endpoint paths, HTTP methods, DTO properties, or response shapes.
+- Wait for an OpenAPI contract or confirmed backend DTO before implementing a feature API service.
+- Keep frontend session state in memory until persistence is explicitly approved.
+- Put all feature-specific HTTP calls in services under the feature's `data-access` folder.
+- Use `ApiService` for the shared base URL and typed request methods.
+- Treat Angular guards as navigation controls, never as the authorization boundary.
+
+## Validation
+
+Before delivery:
+
+- Run `npm test -- --watch=false`.
+- Run `npm run build`.
+- Report created and modified files.
+- Confirm that no backend or database files were changed.
+
+## CoreUI Standards
+
+- CoreUI for Angular is the primary UI toolkit.
+- Use the CoreUI admin-template shell and navigation.
+- Prefer CoreUI components for cards, buttons, inputs, tables, forms, alerts, pagination and dialogs.
+- Keep feature-specific custom SCSS minimal.
+- Do not introduce Material, PrimeNG or another competing UI framework without approval.
+- Preserve CoreUI responsiveness and accessibility.
+- Use @coreui/icons and @coreui/icons-angular for application icons.
+
+## Persistence Boundary
+
+This frontend has no direct database access.
+All domain data comes from the ASP.NET Core WebAPI.
+Do not create SQL, repositories, database drivers, connection strings or Unit of Work implementations.

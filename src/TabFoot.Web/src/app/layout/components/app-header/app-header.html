@@ -1,0 +1,13 @@
+<header class="header">
+  <a class="brand" routerLink="/app/dashboard" aria-label="TabFoot - painel">
+    <span class="brand-mark" aria-hidden="true">TF</span>
+    TabFoot
+  </a>
+
+  @if (user(); as authenticatedUser) {
+    <div class="account">
+      <span>{{ authenticatedUser.displayName }}</span>
+      <button type="button" (click)="logout()">Sair</button>
+    </div>
+  }
+</header>

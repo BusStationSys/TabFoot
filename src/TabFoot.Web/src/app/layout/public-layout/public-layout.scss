@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.public-layout {
+  align-items: center;
+  background:
+    radial-gradient(circle at top left, #166534 0, transparent 42rem),
+    #07111f;
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 2rem 1rem;
+}

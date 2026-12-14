@@ -1,0 +1,42 @@
+<section class="login-card" aria-labelledby="login-title">
+  <div class="logo" aria-hidden="true">TF</div>
+  <p class="eyebrow">TabFoot</p>
+  <h1 id="login-title">Acesse sua central de torneios</h1>
+  <p class="intro">
+    Organize campeonatos, equipes, partidas e classificações em um só lugar.
+  </p>
+
+  <form (submit)="submit($event)" novalidate>
+    <label for="email">E-mail</label>
+    <input
+      id="email"
+      type="email"
+      autocomplete="username"
+      [formField]="loginForm.email"
+    />
+    @if (loginForm.email().touched() && loginForm.email().invalid()) {
+      <small class="field-error" role="alert">Informe seu e-mail.</small>
+    }
+
+    <label for="password">Senha</label>
+    <input
+      id="password"
+      type="password"
+      autocomplete="current-password"
+      [formField]="loginForm.password"
+    />
+    @if (loginForm.password().touched() && loginForm.password().invalid()) {
+      <small class="field-error" role="alert">Informe sua senha.</small>
+    }
+
+    <button type="submit">Entrar</button>
+  </form>
+
+  @if (integrationMessage(); as message) {
+    <p class="status" role="status">{{ message }}</p>
+  }
+
+  <small class="integration-note">
+    Integração de autenticação aguardando os contratos da API C#.
+  </small>
+</section>

@@ -1,1 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}

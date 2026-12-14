@@ -1,0 +1,58 @@
+.eyebrow {
+  color: #15803d;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.intro {
+  color: #475569;
+}
+
+.metrics {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2rem;
+}
+
+.metrics article,
+.integration {
+  background: #fff;
+  border: 1px solid #dbe3ec;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 1rem rgb(15 23 42 / 5%);
+  padding: 1.25rem;
+}
+
+.metrics strong,
+.metrics span {
+  display: block;
+}
+
+.metrics strong {
+  color: #166534;
+  font-size: 2rem;
+}
+
+.metrics span {
+  color: #475569;
+  margin-top: 0.25rem;
+}
+
+.integration {
+  margin-top: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+}
