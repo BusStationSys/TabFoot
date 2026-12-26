@@ -22,6 +22,7 @@ bld/
 [Oo]bj/
 [Ll]og/
 [Ll]ogs/
+*.user
 
 # .NET Core
 project.lock.json
@@ -98,3 +99,4 @@ nunit-*.xml
 /.vs/TabFoot/FileContentIndex/493ed87b-2357-4924-aa7a-d61daf7d677e.vsidx
 /.vs/TabFoot/FileContentIndex/68f39262-ec1a-430d-8f7f-cdd2956d699b.vsidx
 /.vs/TabFoot/v18/.suo
+/.vs/TabFoot/*.vsidx
