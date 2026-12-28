@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using ARVTech.DataAccess.Infrastructure.UnitOfWork.Interfaces;
 using ARVTech.DataAccess.Infrastructure.UnitOfWork.SqlServer;
 using ARVTech.DataAccess.Service.TabFoot;
@@ -11,6 +12,14 @@ var userSecretsId = builder.Configuration["UserSecretsId"];
 
 if (!string.IsNullOrWhiteSpace(userSecretsId))
     builder.Configuration.AddUserSecrets(userSecretsId);
+
+//  Enums como texto no JSON dos controllers.
+builder.Services.AddControllers().AddJsonOptions(options =>
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+//  Enums como texto no contrato OpenAPI.
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
