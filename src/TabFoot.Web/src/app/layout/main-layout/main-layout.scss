@@ -3,10 +3,13 @@ c-sidebar {
 }
 
 .brand {
+  align-items: center;
   color: var(--tf-logo-text);
+  display: inline-flex;
   font-family: "Barlow Condensed", "Barlow", sans-serif;
   font-size: 1.75rem;
   font-weight: 700;
+  gap: 0.75rem;
   text-decoration: none;
 }
 
