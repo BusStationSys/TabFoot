@@ -60,4 +60,11 @@ Outras abas, **só quando a API tiver os endpoints**:
 
 ## Regras próprias desta tela
 
-- Se a API recusar a exclusão com 409, mostrar o motivo que ela devolve.
+- Pontos por vitória deve ser maior que pontos por empate.
+- A API pagina, filtra e ordena. Enviar `descricao`, `dataInicio`, `dataTermino`,
+  `orderBy` (`Descricao`, `DataInicio` ou `DataTermino`), `descending`, `pageNumber`
+  e `pageSize`. Não ordenar nem paginar no navegador.
+- A alteração devolve 204, sem corpo. Depois de salvar, buscar o registro de novo.
+- Relatório: buscar páginas de 200 até `hasNextPage` ser falso.
+- Se a exclusão devolver 409, mostrar o `detail` da resposta.
+- Se um número aparecer no contrato como `integer` ou `string`, usar `number`.
