@@ -22,10 +22,15 @@ contract supports, unless the user asks for only some.
 
 ## 2. Look at the model
 
-The first approved feature is `src/app/features/competitions/`. When it exists, open
-it and follow its files, names and structure. Change only what the new entity
-requires. When it does not exist yet, follow `.claude/rules/` alone, because this
-feature will become the model.
+`src/app/features/competitions/` is the approved model. Open all its files and copy
+their structure, names and tests. Change only what the new entity requires.
+
+- Reuse what is in `core/` and `shared/`: `PagedResult`, `readErrorMessage`,
+  `NotificationService`, `unsavedChangesGuard`, `ConfirmDialog`, `fieldError` and
+  `LocalDatePipe`. Never create a second version.
+- A feature must not import from another one. When the new entity needs a function that
+  only exists in `competitions`, such as `readPageNumber` or `readDate`, move it to
+  `shared/` and update both.
 
 ## 3. Propose
 
