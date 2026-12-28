@@ -1,7 +1,11 @@
 ﻿namespace TabFoot.Api.Controllers
 {
+    using ARVTech.DataAccess.Contracts.TabFoot.FiltersRequests;
+    using ARVTech.DataAccess.Contracts.TabFoot.Requests;
+    using ARVTech.DataAccess.Contracts.TabFoot.Responses;
+    using ARVTech.DataAccess.Domain.Common;
+    using ARVTech.DataAccess.Service.TabFoot.Interfaces;
     using Microsoft.AspNetCore.Http;
-    using Microsoft.AspNetCore.Http.HttpResults;
     using Microsoft.AspNetCore.Mvc;
 
     [ApiController]
@@ -9,83 +13,70 @@
     [Produces("application/json")]
     public class CompeticoesController : ControllerBase
     {
-        [HttpGet]
-        //[ProducesResponseType<IEnumerable<CompeticaoResponse>>(StatusCodes.Status200OK)]
-        //public async Task<ActionResult<IEnumerable<CompeticaoResponse>>> Get(CancellationToken cancellationToken)
-        public async Task<ActionResult<IEnumerable<string>>> Get(CancellationToken cancellationToken)
-        {
-            //var competicoes = await repository.ListarAsync(cancellationToken);
+        private readonly ICompeticaoService _competicaoService;
 
-            //return Ok(competicoes.Select(CompeticaoResponse.De));
-            return Ok();
+        public CompeticoesController(ICompeticaoService competicaoService)
+        {
+            this._competicaoService = competicaoService;
         }
 
-        [HttpGet("{id:guid}")]
-        //[ProducesResponseType<CompeticaoResponse>(StatusCodes.Status200OK)]
-        [ProducesResponseType<string>(StatusCodes.Status200OK)]
-        [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
-        //public async Task<ActionResult<CompeticaoResponse>> Get(Guid id, CancellationToken cancellationToken)
-        public async Task<ActionResult<string>> Get(Guid id, CancellationToken cancellationToken)
+        [HttpGet]
+        [ProducesResponseType<PagedResult<CompeticaoResponse>>(StatusCodes.Status200OK)]
+        [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult<PagedResult<CompeticaoResponse>>> Get([FromQuery] CompeticaoFilterRequest filterRequest, CancellationToken cancellationToken)
         {
-            //var competicao = await repository.ObterPorIdAsync(id, cancellationToken);
+            var competicoes = await this._competicaoService.GetPagedAsync(filterRequest,
+                cancellationToken);
 
-            //if (competicao is null)
-            //    return NotFound();
+            if (competicoes is null)
+                return this.NotFound();
 
-            //return Ok(CompeticaoResponse.De(competicao));
-            return Ok();
+            return this.Ok(competicoes);
+        }
+
+        [HttpGet("{id:guid}", Name = "GetCompeticaoById")]
+        [ProducesResponseType<CompeticaoResponse>(StatusCodes.Status200OK)]
+        [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<CompeticaoResponse>> Get(Guid id, CancellationToken cancellationToken)
+        {
+            var competicao = await this._competicaoService.GetAsync(id,
+                cancellationToken);
+
+            if (competicao is null)
+                return this.NotFound();
+
+            return this.Ok(competicao);
         }
 
         [HttpPost]
-        //[ProducesResponseType<CompeticaoResponse>(StatusCodes.Status201Created)]
-        [ProducesResponseType<string>(StatusCodes.Status201Created)]
+        [ProducesResponseType<CompeticaoResponse>(StatusCodes.Status201Created)]
         [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
-        //public async Task<ActionResult<CompeticaoResponse>> Criar(CompeticaoRequest request, CancellationToken cancellationToken)
-        public async Task<ActionResult<string>> Create(string request, CancellationToken cancellationToken)
+        public async Task<ActionResult<CompeticaoResponse>> Create(CompeticaoRequest request, CancellationToken cancellationToken)
         {
-            //var agora = DateTimeOffset.UtcNow;
+            var competicao = await this._competicaoService.CreateAsync(request,
+                cancellationToken);
 
-            //var competicao = new Competicao
-            //{
-            //    Id = Guid.NewGuid(),
-            //    Descricao = request.Descricao.Trim(),
-            //    DataInicio = request.DataInicio,
-            //    DataTermino = request.DataTermino,
-            //    PontoVitoria = request.PontoVitoria,
-            //    PontoEmpate = request.PontoEmpate,
-            //    DataHoraInclusao = agora,
-            //    DataHoraUltimaAlteracao = agora
-            //};
-
-            //await repository.InserirAsync(competicao, cancellationToken);
-
-            //return CreatedAtAction(nameof(ObterPorId), new { id = competicao.Id }, CompeticaoResponse.De(competicao));
-            return Ok();
+            return this.CreatedAtRoute("GetCompeticaoById",
+                new
+                {
+                    id = competicao.Id,
+                },
+                competicao);
         }
 
         [HttpPut("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
         [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
-        //public async Task<IActionResult> Atualizar(Guid id, CompeticaoRequest request, CancellationToken cancellationToken)
-        public async Task<IActionResult> Put(Guid id, CancellationToken cancellationToken)
+        public async Task<IActionResult> Put(Guid id, CompeticaoRequest request, CancellationToken cancellationToken)
         {
-            //var competicao = new Competicao
-            //{
-            //    Id = id,
-            //    Descricao = request.Descricao.Trim(),
-            //    DataInicio = request.DataInicio,
-            //    DataTermino = request.DataTermino,
-            //    PontoVitoria = request.PontoVitoria,
-            //    PontoEmpate = request.PontoEmpate,
-            //    DataHoraUltimaAlteracao = DateTimeOffset.UtcNow
-            //};
+            var competicao = await this._competicaoService.UpdateAsync(id,
+                request,
+                cancellationToken);
 
-            //var atualizou = await repository.AtualizarAsync(competicao, cancellationToken);
-
-            //return atualizou ? NoContent() : NotFound();
-
-            return NotFound();
+            return competicao is null ?
+                this.NotFound() :
+                this.NoContent();
         }
 
         [HttpDelete("{id:guid}")]
@@ -93,11 +84,12 @@
         [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
         {
-            //var excluiu = await repository.ExcluirAsync(id, cancellationToken);
+            var wasDeleted = await this._competicaoService.DeleteAsync(id,
+                cancellationToken);
 
-            //return excluiu ? NoContent() : NotFound();
-
-            return NotFound();
+            return wasDeleted ?
+                this.NoContent() :
+                this.NotFound();
         }
     }
 }
