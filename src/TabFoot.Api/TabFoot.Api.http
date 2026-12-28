@@ -1,6 +1,17 @@
 @TabFoot.Api_HostAddress = http://localhost:5271
 
-GET {{TabFoot.Api_HostAddress}}/weatherforecast/
+### Consulta paginada
+GET {{TabFoot.Api_HostAddress}}/api/competicoes?pageNumber=1&pageSize=20
 Accept: application/json
 
-###
+### Inclusão
+POST {{TabFoot.Api_HostAddress}}/api/competicoes
+Content-Type: application/json
+
+{
+  "descricao": "Copa de Teste",
+  "dataInicio": "2027-01-10",
+  "dataTermino": "2027-01-20",
+  "pontoVitoria": 3,
+  "pontoEmpate": 1
+}

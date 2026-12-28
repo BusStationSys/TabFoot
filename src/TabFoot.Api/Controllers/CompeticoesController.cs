@@ -9,7 +9,7 @@
     using Microsoft.AspNetCore.Mvc;
 
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/competicoes")]  //  "api/[controller]".
     [Produces("application/json")]
     public class CompeticoesController : ControllerBase
     {
@@ -27,9 +27,6 @@
         {
             var competicoes = await this._competicaoService.GetPagedAsync(filterRequest,
                 cancellationToken);
-
-            if (competicoes is null)
-                return this.NotFound();
 
             return this.Ok(competicoes);
         }
