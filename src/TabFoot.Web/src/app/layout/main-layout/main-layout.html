@@ -1,8 +1,49 @@
-<div class="shell">
-  <app-app-header />
-  <app-app-sidebar />
+<c-sidebar id="main-sidebar" aria-label="Menu principal" visible>
+  <c-sidebar-header>
+    <a class="brand" routerLink="/app/dashboard">TabFoot</a>
+    <button
+      type="button"
+      cButtonClose
+      cSidebarToggle="main-sidebar"
+      class="btn-close-white d-md-none"
+      aria-label="Fechar menu"
+    ></button>
+  </c-sidebar-header>
+
+  <c-sidebar-nav [navItems]="navItems" />
+
+  @if (user(); as authenticatedUser) {
+    <c-sidebar-footer>
+      <span>{{ authenticatedUser.displayName }}</span>
+      <button
+        type="button"
+        cButton
+        color="light"
+        variant="outline"
+        size="sm"
+        (click)="logout()"
+      >
+        Sair
+      </button>
+    </c-sidebar-footer>
+  }
+</c-sidebar>
+
+<div class="page">
+  <div class="topbar d-md-none">
+    <a class="brand" routerLink="/app/dashboard">TabFoot</a>
+    <button
+      type="button"
+      cButton
+      color="light"
+      variant="outline"
+      cSidebarToggle="main-sidebar"
+    >
+      Menu
+    </button>
+  </div>
+
   <main class="content">
     <router-outlet />
   </main>
-  <app-app-footer />
 </div>

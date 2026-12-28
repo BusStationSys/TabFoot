@@ -1,17 +1,58 @@
-* {
-  box-sizing: border-box;
+@use "@coreui/coreui/scss/coreui" as * with (
+  $enable-deprecation-messages: false,
+  $mobile-breakpoint: md,
+  $primary: #15803d,
+  $danger: #b42318,
+  $body-bg: #f3f6f3,
+  $body-color: #14211b,
+  $border-color: #d5ddd6,
+  $font-family-sans-serif: ("Barlow", "Segoe UI", sans-serif),
+  $input-bg: #ffffff,
+  $input-border-color: #8fa196,
+  $input-btn-padding-y: 0.6875rem,
+  $btn-font-weight: 600,
+  $card-bg: #ffffff,
+  $card-border-radius: 0.5rem,
+  $card-border-color: #d5ddd6,
+  $table-bg: #ffffff,
+  $dropdown-bg: #ffffff,
+  $pagination-bg: #ffffff,
+  $modal-content-bg: #ffffff,
+  $sidebar-width: 14.5rem,
+  $sidebar-bg: var(--tf-sidebar),
+  $sidebar-color: var(--tf-sidebar-text),
+  $sidebar-nav-title-color: var(--tf-sidebar-group),
+  $sidebar-nav-link-color: var(--tf-sidebar-text),
+  $sidebar-nav-link-hover-color: var(--tf-sidebar-active-text),
+  $sidebar-nav-link-hover-bg: var(--tf-sidebar-active),
+  $sidebar-nav-link-active-color: var(--tf-sidebar-active-text),
+  $sidebar-nav-link-active-bg: var(--tf-sidebar-active),
+  $sidebar-nav-link-icon-width: 0rem,
+  $sidebar-nav-link-icon-margin: 0rem
+);
+
+:root {
+  --tf-sidebar: #0f4d2e;
+  --tf-sidebar-border: #0f4d2e;
+  --tf-sidebar-text: #dcefe3;
+  --tf-sidebar-group: #a9d1b8;
+  --tf-sidebar-active: #1b6b43;
+  --tf-sidebar-active-text: #ffffff;
+  --tf-logo-text: #ffffff;
+  --tf-score-plate: #0f4d2e;
+  --tf-done: #15803d;
+  --tf-highlight: #ea6a12;
+  --tf-panel: #ffffff;
+  --tf-muted: #4d5b53;
 }
 
-html {
-  font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+h1 {
+  font-family: "Barlow Condensed", "Barlow", sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
 }
 
-body {
-  background: #f8fafc;
-  color: #0f172a;
-  margin: 0;
-}
-
-a {
-  color: inherit;
+:focus-visible {
+  outline: 3px solid var(--tf-highlight);
+  outline-offset: 2px;
 }

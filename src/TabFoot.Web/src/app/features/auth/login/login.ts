@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
+import { ButtonDirective } from '@coreui/angular';
 
 @Component({
-  imports: [FormField],
+  imports: [ButtonDirective, FormField],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
@@ -28,7 +29,7 @@ export class Login {
     }
 
     this.integrationMessage.set(
-      'Formulário validado. A autenticação será conectada quando o contrato da API estiver disponível.',
+      'O login ainda não está disponível. Em desenvolvimento, recarregue a página para entrar.',
     );
   }
 }
