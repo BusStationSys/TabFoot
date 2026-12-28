@@ -1,4 +1,4 @@
-@TabFoot.Api_HostAddress = http://localhost:5271
+@TabFoot.Api_HostAddress = https://localhost:7268
 
 ### Consulta paginada
 GET {{TabFoot.Api_HostAddress}}/api/competicoes?pageNumber=1&pageSize=20

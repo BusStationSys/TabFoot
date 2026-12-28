@@ -7,13 +7,6 @@ using TabFoot.Api.Handlers;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//if (builder.Environment.IsStaging())
-//    builder.Configuration.AddUserSecrets("tabfoot-api-staging");
-//else if(builder.Environment.IsProduction())
-//    builder.Configuration.AddUserSecrets("tabfoot-api-production");
-//else
-//    builder.Configuration.AddUserSecrets("tabfoot-api-development");
-
 var userSecretsId = builder.Configuration["UserSecretsId"];
 
 if (!string.IsNullOrWhiteSpace(userSecretsId))
