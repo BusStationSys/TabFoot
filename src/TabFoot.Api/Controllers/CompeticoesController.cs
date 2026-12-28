@@ -82,6 +82,7 @@
         [HttpDelete("{id:guid}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+        [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
         public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
         {
             var wasDeleted = await this._competicaoService.DeleteAsync(id,

@@ -1,3 +1,10 @@
+using ARVTech.DataAccess.Infrastructure.UnitOfWork.Interfaces;
+using ARVTech.DataAccess.Infrastructure.UnitOfWork.SqlServer;
+using ARVTech.DataAccess.Service.TabFoot;
+using ARVTech.DataAccess.Service.TabFoot.Interfaces;
+using ARVTech.DataAccess.Service.TabFoot.Mappings;
+using TabFoot.Api.Handlers;
+
 var builder = WebApplication.CreateBuilder(args);
 
 //if (builder.Environment.IsStaging())
@@ -12,11 +19,14 @@ var userSecretsId = builder.Configuration["UserSecretsId"];
 if (!string.IsNullOrWhiteSpace(userSecretsId))
     builder.Configuration.AddUserSecrets(userSecretsId);
 
-//  Add services to the container.
 builder.Services.AddControllers();
-
-//  Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<SqlExceptionHandler>();
+
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<CompeticaoMappingProfile>());
+builder.Services.AddSingleton<IUnitOfWork, UnitOfWorkSqlServer>();
+builder.Services.AddScoped<ICompeticaoService, CompeticaoService>();
 
 var app = builder.Build();
 
@@ -35,14 +45,10 @@ if (app.Environment.IsDevelopment() ||
 
 app.UseHttpsRedirection();
 
-app.UseRouting();
-
 app.UseAuthentication();    //  Authentication DEVE ser executado antes do Authorization.
+
 app.UseAuthorization();
 
-app.UseEndpoints(endpoints =>
-{
-    endpoints.MapControllers();
-});
+app.MapControllers();
 
 app.Run();
