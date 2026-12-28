@@ -1,4 +1,4 @@
-<c-sidebar id="main-sidebar" aria-label="Menu principal" visible>
+<c-sidebar id="main-sidebar" class="d-print-none" aria-label="Menu principal" visible>
   <c-sidebar-header>
     <a class="brand" routerLink="/app/dashboard">TabFoot</a>
     <button
@@ -30,7 +30,7 @@
 </c-sidebar>
 
 <div class="page">
-  <div class="topbar d-md-none">
+  <div class="topbar d-md-none d-print-none">
     <a class="brand" routerLink="/app/dashboard">TabFoot</a>
     <button
       type="button"
@@ -47,3 +47,15 @@
     <router-outlet />
   </main>
 </div>
+
+<c-toaster class="d-print-none p-3" placement="top-end" position="fixed">
+  @for (item of notification.notifications(); track item.id) {
+    <c-toast
+      color="primary"
+      visible
+      (visibleChange)="$event || notification.dismiss(item.id)"
+    >
+      <c-toast-body>{{ item.message }}</c-toast-body>
+    </c-toast>
+  }
+</c-toaster>

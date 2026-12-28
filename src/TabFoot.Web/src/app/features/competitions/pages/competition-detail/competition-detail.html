@@ -1,0 +1,56 @@
+<p class="mb-2">
+  <a routerLink="/app/competitions" queryParamsHandling="preserve">Voltar</a>
+</p>
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <h1 class="mb-0 text-break">{{ title() }}</h1>
+
+  @if (mode() === 'read' && record(); as competition) {
+    <div class="d-flex flex-wrap gap-2">
+      <button
+        type="button"
+        cButton
+        color="danger"
+        variant="outline"
+        [attr.disabled]="deleting() ? '' : null"
+        (click)="remove(competition)"
+      >
+        Excluir
+      </button>
+      <a
+        cButton
+        color="primary"
+        queryParamsHandling="preserve"
+        [routerLink]="['/app/competitions', competition.id, 'edit']"
+        >Editar</a
+      >
+    </div>
+  }
+</div>
+
+@if (deleteError(); as message) {
+  <c-alert color="danger">{{ message }}</c-alert>
+}
+
+@if (loading()) {
+  <c-spinner label="Carregando competição..." />
+} @else if (loadError()) {
+  <c-alert color="danger">
+    <p>{{ loadError() }}</p>
+    @if (notFound()) {
+      <a routerLink="/app/competitions" queryParamsHandling="preserve">Ir para a consulta</a>
+    } @else {
+      <button type="button" cButton color="danger" variant="outline" (click)="load()">
+        Tentar novamente
+      </button>
+    }
+  </c-alert>
+} @else {
+  <c-card>
+    <c-card-body>
+      <app-competition-form [mode]="mode()" [record]="record()" [save]="save" />
+    </c-card-body>
+  </c-card>
+}
+
+<app-confirm-dialog />

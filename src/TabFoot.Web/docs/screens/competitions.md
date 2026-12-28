@@ -6,7 +6,7 @@ O comportamento padrão está em `.claude/rules/screens.md`. Aqui está só o qu
 - **Pasta da feature:** `competitions`
 - **Rota da API:** `/api/competicoes`
 - **Modos:** consulta, leitura, inclusão, edição, relatório
-- **Menu:** "Competições", logo abaixo de "Visão geral"
+- **Menu:** "Competições", logo abaixo de "Painel"
 
 Os nomes dos campos abaixo devem ser conferidos no `docs/openapi.json`. Se houver diferença, vale o contrato.
 

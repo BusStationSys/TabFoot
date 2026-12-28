@@ -2,6 +2,7 @@
   $enable-deprecation-messages: false,
   $mobile-breakpoint: md,
   $primary: #15803d,
+  $secondary: #4d5b53,
   $danger: #b42318,
   $body-bg: #f3f6f3,
   $body-color: #14211b,
@@ -55,4 +56,68 @@ h1 {
 :focus-visible {
   outline: 3px solid var(--tf-highlight);
   outline-offset: 2px;
+}
+
+/* Main grid of every search screen: <ngx-datatable class="bootstrap tf-grid">. */
+.ngx-datatable.bootstrap.tf-grid {
+  background: var(--tf-panel);
+  font-size: 1rem;
+  min-width: 48rem;
+
+  .datatable-header {
+    background: var(--tf-panel);
+  }
+
+  .datatable-header .datatable-header-cell {
+    border-color: var(--cui-border-color);
+    color: var(--tf-muted);
+    font-weight: 600;
+  }
+
+  .datatable-body .datatable-body-row {
+    border-color: var(--cui-border-color);
+
+    &.datatable-row-even {
+      background: var(--tf-panel);
+    }
+
+    .datatable-body-cell {
+      align-self: center;
+      overflow-wrap: anywhere;
+      padding-block: 0.5rem;
+      white-space: normal;
+    }
+  }
+
+  /* Sorted column. The icon font of the library is not loaded. */
+  [aria-sort="ascending"] .datatable-header-cell-label::after {
+    content: " \25B2" / "";
+  }
+
+  [aria-sort="descending"] .datatable-header-cell-label::after {
+    content: " \25BC" / "";
+  }
+
+  .datatable-header .tf-center,
+  .datatable-body .datatable-body-row .tf-center {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .datatable-header .tf-number,
+  .datatable-body .datatable-body-row .tf-number {
+    font-variant-numeric: tabular-nums;
+    justify-content: flex-end;
+    text-align: end;
+  }
+
+  /* Icon buttons of the actions column. */
+  .btn {
+    min-width: 3rem;
+  }
+}
+
+@page {
+  margin: 15mm;
+  size: A4 portrait;
 }

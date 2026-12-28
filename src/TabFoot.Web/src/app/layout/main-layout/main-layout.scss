@@ -32,3 +32,14 @@ c-sidebar {
     padding: 1.125rem 1rem 1.75rem;
   }
 }
+
+@media print {
+  .page {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .content {
+    padding: 0;
+  }
+}

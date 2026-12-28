@@ -1,0 +1,136 @@
+@if (mode() === 'read') {
+  @if (record(); as competition) {
+    <dl class="row g-3 mb-0">
+      <div class="col-12">
+        <dt>Descrição</dt>
+        <dd class="mb-0">{{ competition.descricao || '—' }}</dd>
+      </div>
+      <div class="col-12 col-md-6">
+        <dt>Início</dt>
+        <dd class="mb-0">{{ competition.dataInicio | localDate }}</dd>
+      </div>
+      <div class="col-12 col-md-6">
+        <dt>Término</dt>
+        <dd class="mb-0">{{ competition.dataTermino | localDate }}</dd>
+      </div>
+      <div class="col-12 col-md-6">
+        <dt>Pontos por vitória</dt>
+        <dd class="mb-0">{{ competition.pontoVitoria }}</dd>
+      </div>
+      <div class="col-12 col-md-6">
+        <dt>Pontos por empate</dt>
+        <dd class="mb-0">{{ competition.pontoEmpate }}</dd>
+      </div>
+    </dl>
+
+    <p class="small mt-4 mb-0">
+      Incluído em {{ competition.dataHoraInclusao | date: 'dd/MM/yyyy HH:mm' }}. Última alteração
+      em {{ competition.dataHoraUltimaAlteracao | date: 'dd/MM/yyyy HH:mm' }}.
+    </p>
+  }
+} @else {
+  @for (message of alerts(); track $index) {
+    <c-alert color="danger">{{ message }}</c-alert>
+  }
+
+  <form class="row g-3" novalidate (submit)="submit($event)">
+    <div class="col-12">
+      @let descriptionError = fieldError(competitionForm.descricao);
+      <label cLabel for="description">Descrição *</label>
+      <input
+        cFormControl
+        id="description"
+        type="text"
+        autocomplete="off"
+        aria-describedby="description-error"
+        [formField]="competitionForm.descricao"
+        [valid]="descriptionError ? false : undefined"
+      />
+      <c-form-feedback id="description-error" [valid]="false">{{
+        descriptionError
+      }}</c-form-feedback>
+    </div>
+
+    <div class="col-12 col-md-6">
+      @let startError = fieldError(competitionForm.dataInicio);
+      <label cLabel for="start-date">Início *</label>
+      <input
+        cFormControl
+        id="start-date"
+        type="date"
+        aria-describedby="start-date-error"
+        [formField]="competitionForm.dataInicio"
+        [valid]="startError ? false : undefined"
+      />
+      <c-form-feedback id="start-date-error" [valid]="false">{{ startError }}</c-form-feedback>
+    </div>
+
+    <div class="col-12 col-md-6">
+      @let endError = fieldError(competitionForm.dataTermino);
+      <label cLabel for="end-date">Término *</label>
+      <input
+        cFormControl
+        id="end-date"
+        type="date"
+        aria-describedby="end-date-error"
+        [formField]="competitionForm.dataTermino"
+        [valid]="endError ? false : undefined"
+      />
+      <c-form-feedback id="end-date-error" [valid]="false">{{ endError }}</c-form-feedback>
+    </div>
+
+    <div class="col-12 col-md-6">
+      @let winError = fieldError(competitionForm.pontoVitoria);
+      <label cLabel for="win-points">Pontos por vitória *</label>
+      <input
+        cFormControl
+        id="win-points"
+        type="number"
+        step="1"
+        aria-describedby="win-points-error"
+        [formField]="competitionForm.pontoVitoria"
+        [valid]="winError ? false : undefined"
+      />
+      <c-form-feedback id="win-points-error" [valid]="false">{{ winError }}</c-form-feedback>
+    </div>
+
+    <div class="col-12 col-md-6">
+      @let drawError = fieldError(competitionForm.pontoEmpate);
+      <label cLabel for="draw-points">Pontos por empate *</label>
+      <input
+        cFormControl
+        id="draw-points"
+        type="number"
+        step="1"
+        aria-describedby="draw-points-error"
+        [formField]="competitionForm.pontoEmpate"
+        [valid]="drawError ? false : undefined"
+      />
+      <c-form-feedback id="draw-points-error" [valid]="false">{{ drawError }}</c-form-feedback>
+    </div>
+
+    <div class="col-12 d-flex flex-wrap gap-2 mt-4">
+      <button
+        type="submit"
+        cButton
+        color="primary"
+        [attr.disabled]="competitionForm().submitting() ? '' : null"
+      >
+        @if (competitionForm().submitting()) {
+          <c-spinner size="sm" aria-hidden="true" />
+          Salvando...
+        } @else {
+          Salvar
+        }
+      </button>
+      <a
+        cButton
+        color="secondary"
+        variant="outline"
+        queryParamsHandling="preserve"
+        [routerLink]="cancelLink()"
+        >Cancelar</a
+      >
+    </div>
+  </form>
+}

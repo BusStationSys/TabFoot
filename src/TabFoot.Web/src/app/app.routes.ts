@@ -32,6 +32,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'competitions',
+        loadChildren: () =>
+          import('./features/competitions/competitions.routes').then(
+            ({ COMPETITIONS_ROUTES }) => COMPETITIONS_ROUTES,
+          ),
+      },
+      {
         path: '',
         redirectTo: 'dashboard',
         pathMatch: 'full',

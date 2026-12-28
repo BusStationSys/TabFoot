@@ -1,0 +1,89 @@
+<div class="d-print-none">
+  <p class="mb-2">
+    <a routerLink="/app/competitions" queryParamsHandling="preserve">Voltar</a>
+  </p>
+  <h1 class="mb-4">Relatório de competições</h1>
+</div>
+
+@if (loadError(); as message) {
+  <c-alert color="danger">
+    <p>{{ message }}</p>
+    <button type="button" cButton color="danger" variant="outline" (click)="load()">
+      Tentar novamente
+    </button>
+  </c-alert>
+} @else if (rows(); as competitions) {
+  <div class="report-layout">
+    <c-card class="d-print-none">
+      <c-card-body>
+        <h2 class="fs-5">Opções</h2>
+        <p>O relatório usa os filtros e a ordem da consulta.</p>
+        <div class="d-grid gap-2">
+          <button type="button" cButton color="primary" (click)="print()">Imprimir</button>
+          <a
+            cButton
+            color="secondary"
+            variant="outline"
+            routerLink="/app/competitions"
+            queryParamsHandling="preserve"
+            >Alterar filtros</a
+          >
+        </div>
+      </c-card-body>
+    </c-card>
+
+    <article class="sheet" aria-labelledby="report-title">
+      <h2 id="report-title">Relação de competições</h2>
+      <p class="mb-1">
+        <strong>Filtros:</strong>
+        @if (filtered) {
+          @if (filter.descricao) {
+            <span> descrição contém "{{ filter.descricao }}";</span>
+          }
+          @if (filter.dataInicio) {
+            <span> período de {{ filter.dataInicio | localDate }};</span>
+          }
+          @if (filter.dataTermino) {
+            <span> período até {{ filter.dataTermino | localDate }};</span>
+          }
+        } @else {
+          nenhum
+        }
+      </p>
+      <p><strong>Emissão:</strong> {{ issuedAt() | date: 'dd/MM/yyyy HH:mm' }}</p>
+
+      @if (competitions.length > 0) {
+        <div class="table-area">
+          <table cTable small aria-labelledby="report-title">
+            <thead>
+              <tr>
+                <th scope="col">Descrição</th>
+                <th scope="col" class="text-center">Início</th>
+                <th scope="col" class="text-center">Término</th>
+                <th scope="col" class="text-end">Vitória</th>
+                <th scope="col" class="text-end">Empate</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (competition of competitions; track competition.id) {
+                <tr>
+                  <td class="text-break">{{ competition.descricao }}</td>
+                  <td class="text-center">{{ competition.dataInicio | localDate }}</td>
+                  <td class="text-center">{{ competition.dataTermino | localDate }}</td>
+                  <td class="text-end">{{ competition.pontoVitoria }}</td>
+                  <td class="text-end">{{ competition.pontoEmpate }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p>Nenhuma competição encontrada.</p>
+      }
+
+      <p class="mb-0"><strong>Total de registros:</strong> {{ competitions.length }}</p>
+    </article>
+  </div>
+} @else {
+  <c-spinner label="Carregando relatório..." />
+}

@@ -1,0 +1,254 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <h1 class="mb-0">Competições</h1>
+  <div class="d-flex flex-wrap gap-2">
+    <a
+      cButton
+      color="secondary"
+      variant="outline"
+      routerLink="/app/competitions/report"
+      queryParamsHandling="preserve"
+      >Relatório</a
+    >
+    <a cButton color="primary" routerLink="/app/competitions/new" queryParamsHandling="preserve"
+      >Nova competição</a
+    >
+  </div>
+</div>
+
+<c-card class="mb-4">
+  <c-card-body>
+    <form
+      class="row g-3 align-items-start"
+      role="search"
+      aria-label="Filtros de competições"
+      novalidate
+      (submit)="search($event)"
+    >
+      <div class="col-12 col-lg-5">
+        <label cLabel for="filter-description">Descrição</label>
+        <input
+          cFormControl
+          id="filter-description"
+          type="text"
+          autocomplete="off"
+          [formField]="filterForm.descricao"
+        />
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <label cLabel for="filter-start">Período de</label>
+        <input cFormControl id="filter-start" type="date" [formField]="filterForm.dataInicio" />
+      </div>
+
+      <div class="col-6 col-lg-2">
+        @let periodError = fieldError(filterForm.dataTermino);
+        <label cLabel for="filter-end">Período até</label>
+        <input
+          cFormControl
+          id="filter-end"
+          type="date"
+          aria-describedby="filter-end-error"
+          [formField]="filterForm.dataTermino"
+          [valid]="periodError ? false : undefined"
+        />
+        <c-form-feedback id="filter-end-error" [valid]="false">{{ periodError }}</c-form-feedback>
+      </div>
+
+      <div class="col-12 col-lg-3">
+        <span class="form-label d-none d-lg-block" aria-hidden="true">&nbsp;</span>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="submit" cButton color="secondary" variant="outline">Filtrar</button>
+          @if (filtered()) {
+            <button
+              type="button"
+              cButton
+              color="secondary"
+              variant="ghost"
+              (click)="clearFilters()"
+            >
+              Limpar filtros
+            </button>
+          }
+        </div>
+      </div>
+    </form>
+  </c-card-body>
+</c-card>
+
+@if (deleteError(); as message) {
+  <c-alert color="danger">{{ message }}</c-alert>
+}
+
+@if (loadError(); as message) {
+  <c-alert color="danger">
+    <p>{{ message }}</p>
+    <button type="button" cButton color="danger" variant="outline" (click)="reload()">
+      Tentar novamente
+    </button>
+  </c-alert>
+} @else if (page(); as result) {
+  <c-card>
+    <c-card-body>
+      @if (result.totalRecords > 0) {
+        <div class="overflow-x-auto" [attr.aria-busy]="loading()">
+          <ngx-datatable
+            class="bootstrap tf-grid"
+            columnMode="force"
+            headerHeight="auto"
+            rowHeight="auto"
+            externalSorting
+            [rows]="rows()"
+            [sorts]="sorts()"
+            [loadingIndicator]="loading()"
+            [reorderable]="false"
+            (sortsChange)="sort($event)"
+          >
+            <ngx-datatable-column
+              name="Descrição"
+              prop="descricao"
+              [width]="280"
+              [resizeable]="false"
+            >
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <a [routerLink]="['/app/competitions', row.id]" queryParamsHandling="preserve">{{
+                  row.descricao
+                }}</a>
+              </ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column
+              name="Início"
+              prop="dataInicio"
+              cellClass="tf-center"
+              headerClass="tf-center"
+              [width]="120"
+              [resizeable]="false"
+            >
+              <ng-template let-row="row" ngx-datatable-cell-template>{{
+                row.dataInicio | localDate
+              }}</ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column
+              name="Término"
+              prop="dataTermino"
+              cellClass="tf-center"
+              headerClass="tf-center"
+              [width]="120"
+              [resizeable]="false"
+            >
+              <ng-template let-row="row" ngx-datatable-cell-template>{{
+                row.dataTermino | localDate
+              }}</ng-template>
+            </ngx-datatable-column>
+            <ngx-datatable-column
+              name="Vitória"
+              prop="pontoVitoria"
+              cellClass="tf-number"
+              headerClass="tf-number"
+              [width]="90"
+              [minWidth]="90"
+              [resizeable]="false"
+              [sortable]="false"
+            />
+            <ngx-datatable-column
+              name="Empate"
+              prop="pontoEmpate"
+              cellClass="tf-number"
+              headerClass="tf-number"
+              [width]="90"
+              [minWidth]="90"
+              [resizeable]="false"
+              [sortable]="false"
+            />
+            <ngx-datatable-column
+              name="Ações"
+              cellClass="tf-number"
+              headerClass="tf-number"
+              [width]="190"
+              [minWidth]="190"
+              [resizeable]="false"
+              [sortable]="false"
+            >
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <a
+                  cButton
+                  color="secondary"
+                  variant="ghost"
+                  queryParamsHandling="preserve"
+                  [routerLink]="['/app/competitions', row.id]"
+                  [attr.aria-label]="'Ver ' + row.descricao"
+                >
+                  <svg cIcon aria-hidden="true" [cIcon]="icons.view"></svg>
+                </a>
+                <a
+                  cButton
+                  color="secondary"
+                  variant="ghost"
+                  queryParamsHandling="preserve"
+                  [routerLink]="['/app/competitions', row.id, 'edit']"
+                  [attr.aria-label]="'Editar ' + row.descricao"
+                >
+                  <svg cIcon aria-hidden="true" [cIcon]="icons.edit"></svg>
+                </a>
+                <button
+                  type="button"
+                  cButton
+                  color="secondary"
+                  variant="ghost"
+                  [attr.aria-label]="'Excluir ' + row.descricao"
+                  (click)="remove(row)"
+                >
+                  <svg cIcon aria-hidden="true" [cIcon]="icons.delete"></svg>
+                </button>
+              </ng-template>
+            </ngx-datatable-column>
+          </ngx-datatable>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
+          <span role="status">Total de registros: {{ result.totalRecords }}</span>
+          @if (result.totalPages > 1) {
+            <c-pagination aria-label="Páginas da consulta" class="mb-0">
+              <li cPageItem [disabled]="!result.hasPreviousPage">
+                <button
+                  type="button"
+                  cPageLink
+                  [attr.disabled]="result.hasPreviousPage ? null : ''"
+                  (click)="goToPage(result.pageNumber - 1)"
+                >
+                  Anterior
+                </button>
+              </li>
+              <li cPageItem>
+                <span class="page-link text-body" aria-current="page"
+                  >Página {{ result.pageNumber }} de {{ result.totalPages }}</span
+                >
+              </li>
+              <li cPageItem [disabled]="!result.hasNextPage">
+                <button
+                  type="button"
+                  cPageLink
+                  [attr.disabled]="result.hasNextPage ? null : ''"
+                  (click)="goToPage(result.pageNumber + 1)"
+                >
+                  Próxima
+                </button>
+              </li>
+            </c-pagination>
+          }
+        </div>
+      } @else if (filtered()) {
+        <p role="status">Nenhuma competição encontrada para estes filtros.</p>
+        <button type="button" cButton color="secondary" variant="outline" (click)="clearFilters()">
+          Limpar filtros
+        </button>
+      } @else {
+        <p role="status">Nenhuma competição cadastrada ainda.</p>
+        <a cButton color="primary" routerLink="/app/competitions/new">Nova competição</a>
+      }
+    </c-card-body>
+  </c-card>
+} @else {
+  <c-spinner label="Carregando competições..." />
+}
+
+<app-confirm-dialog />
