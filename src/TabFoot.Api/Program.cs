@@ -1,13 +1,58 @@
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using ARVTech.DataAccess.Infrastructure.UnitOfWork.Interfaces;
 using ARVTech.DataAccess.Infrastructure.UnitOfWork.SqlServer;
 using ARVTech.DataAccess.Service.TabFoot;
 using ARVTech.DataAccess.Service.TabFoot.Interfaces;
 using ARVTech.DataAccess.Service.TabFoot.Mappings;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.IdentityModel.Tokens;
 using TabFoot.Api.Handlers;
 
 var builder = WebApplication.CreateBuilder(args);
 
+//  Configuração do JWT.
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey))
+    throw new InvalidOperationException("Configuração obrigatória ausente: Jwt:Key.");
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+{
+    options.MapInboundClaims = false;
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidIssuer = builder.Configuration["Jwt:Issuer"],
+        ValidAudience = builder.Configuration["Jwt:Audience"],
+        IssuerSigningKey = new SymmetricSecurityKey(Convert.FromBase64String(jwtKey)),
+        ValidateIssuerSigningKey = true,
+        ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
+        ClockSkew = TimeSpan.FromSeconds(30),
+        NameClaimType = "name",
+        RoleClaimType = "role",
+    };
+});
+
+//  Tudo exigirá Login, exceto o que tiver [AllowAnonymous].
+builder.Services.AddAuthorizationBuilder().SetFallbackPolicy(
+    new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+
+//  Até 10 tentativas de login por minuto, por IP.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddPolicy("login", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            httpContext.Connection.RemoteIpAddress?.ToString() ?? "desconhecido",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 10,
+                Window = TimeSpan.FromMinutes(1),
+            }));
+});
+
+//   Checagem do User Secrets.
 var userSecretsId = builder.Configuration["UserSecretsId"];
 
 if (!string.IsNullOrWhiteSpace(userSecretsId))
@@ -15,7 +60,7 @@ if (!string.IsNullOrWhiteSpace(userSecretsId))
 
 //  Enums como texto no JSON dos controllers.
 builder.Services.AddControllers().AddJsonOptions(options =>
-        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+    options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 //  Enums como texto no contrato OpenAPI.
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -38,7 +83,7 @@ app.UseExceptionHandler();
 if (app.Environment.IsDevelopment() ||
     app.Environment.IsStaging())
 {
-    app.MapOpenApi();
+    app.MapOpenApi().AllowAnonymous();  //  Senão o curl do contrato recebe 401.
 
     app.UseSwaggerUI(options =>
     {
@@ -48,6 +93,8 @@ if (app.Environment.IsDevelopment() ||
 }
 
 app.UseHttpsRedirection();
+
+app.UseRateLimiter();
 
 app.UseAuthentication();    //  Authentication DEVE ser executado antes do Authorization.
 
