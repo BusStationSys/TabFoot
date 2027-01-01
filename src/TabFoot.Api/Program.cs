@@ -11,7 +11,6 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
 using TabFoot.Api.Handlers;
-using TabFoot.Api.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -81,7 +80,7 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<CompeticaoMappingProfile>()
 builder.Services.AddSingleton<IUnitOfWork, UnitOfWorkSqlServer>();
 builder.Services.AddScoped<ICompeticaoService, CompeticaoService>();
 
-builder.Services.AddSingleton<IPepperProvider, ConfigurationPepperProvider>();
+builder.Services.AddSingleton<IPepperProvider>(new PepperProvider(builder.Configuration["Security:Pepper"]));
 builder.Services.AddSingleton<IPasswordHasher, Argon2IdPasswordHasher>();
 
 var app = builder.Build();
