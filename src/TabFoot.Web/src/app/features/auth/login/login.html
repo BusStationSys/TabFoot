@@ -10,43 +10,53 @@
 
   <h1 id="login-title">Acesse sua conta</h1>
 
-  @if (reason() === 'expired') {
+  @if (error(); as message) {
+    <c-alert color="danger">{{ message }}</c-alert>
+  } @else if (reason() === 'expired') {
     <p class="status" role="status">Sua sessão expirou. Entre novamente.</p>
   }
 
   <form (submit)="submit($event)" novalidate>
     <div>
+      @let emailError = fieldError(loginForm.email);
       <label class="form-label" for="email">E-mail</label>
       <input
         id="email"
         type="email"
         class="form-control"
         autocomplete="username"
+        aria-describedby="email-error"
         [formField]="loginForm.email"
       />
-      @if (loginForm.email().touched() && loginForm.email().invalid()) {
-        <small class="field-error" role="alert">Informe seu e-mail.</small>
-      }
+      <small id="email-error" class="field-error" role="alert">{{ emailError }}</small>
     </div>
 
     <div>
+      @let passwordError = fieldError(loginForm.password);
       <label class="form-label" for="password">Senha</label>
       <input
         id="password"
         type="password"
         class="form-control"
         autocomplete="current-password"
+        aria-describedby="password-error"
         [formField]="loginForm.password"
       />
-      @if (loginForm.password().touched() && loginForm.password().invalid()) {
-        <small class="field-error" role="alert">Informe sua senha.</small>
-      }
+      <small id="password-error" class="field-error" role="alert">{{ passwordError }}</small>
     </div>
 
-    <button type="submit" cButton color="primary">Entrar</button>
+    <button
+      type="submit"
+      cButton
+      color="primary"
+      [attr.disabled]="loginForm().submitting() ? '' : null"
+    >
+      @if (loginForm().submitting()) {
+        <c-spinner size="sm" aria-hidden="true" />
+        Entrando...
+      } @else {
+        Entrar
+      }
+    </button>
   </form>
-
-  @if (integrationMessage(); as message) {
-    <p class="status" role="status">{{ message }}</p>
-  }
 </section>
