@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
 import { ButtonDirective } from '@coreui/angular';
 
@@ -9,6 +9,9 @@ import { ButtonDirective } from '@coreui/angular';
   templateUrl: './login.html',
 })
 export class Login {
+  /** Filled by the router from `?reason=`. */
+  readonly reason = input<string>();
+
   private readonly credentials = signal({
     email: '',
     password: '',

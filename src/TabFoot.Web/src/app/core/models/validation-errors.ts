@@ -26,6 +26,10 @@ export function readErrorMessage(error: unknown): string {
     return 'Não foi possível concluir a operação.';
   }
 
+  if (error.status === 403) {
+    return 'Você não tem permissão para esta ação.';
+  }
+
   if (error.status === 404) {
     return 'Registro não encontrado.';
   }

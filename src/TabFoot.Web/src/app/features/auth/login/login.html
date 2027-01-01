@@ -10,6 +10,10 @@
 
   <h1 id="login-title">Acesse sua conta</h1>
 
+  @if (reason() === 'expired') {
+    <p class="status" role="status">Sua sessão expirou. Entre novamente.</p>
+  }
+
   <form (submit)="submit($event)" novalidate>
     <div>
       <label class="form-label" for="email">E-mail</label>

@@ -5,12 +5,21 @@ using ARVTech.DataAccess.Infrastructure.UnitOfWork.SqlServer;
 using ARVTech.DataAccess.Service.TabFoot;
 using ARVTech.DataAccess.Service.TabFoot.Interfaces;
 using ARVTech.DataAccess.Service.TabFoot.Mappings;
+using ARVTech.Shared.Security.Implementations;
+using ARVTech.Shared.Security.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
 using TabFoot.Api.Handlers;
+using TabFoot.Api.Security;
 
 var builder = WebApplication.CreateBuilder(args);
+
+//   Checagem do User Secrets.
+var userSecretsId = builder.Configuration["UserSecretsId"];
+
+if (!string.IsNullOrWhiteSpace(userSecretsId))
+    builder.Configuration.AddUserSecrets(userSecretsId);
 
 //  Configuração do JWT.
 var jwtKey = builder.Configuration["Jwt:Key"];
@@ -35,7 +44,11 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
 
 //  Tudo exigirá Login, exceto o que tiver [AllowAnonymous].
 builder.Services.AddAuthorizationBuilder().SetFallbackPolicy(
-    new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+    new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
+        .AddPolicy("GerenciarUsuarios", policy => policy.RequireRole("Administrador"))
+        .AddPolicy("ExcluirCadastros", policy => policy.RequireRole("Administrador"))
+        .AddPolicy("GerenciarCadastros", policy => policy.RequireRole("Administrador", "Organizador"))
+        .AddPolicy("LancarResultados", policy => policy.RequireRole("Administrador", "Organizador", "Mesario"));
 
 //  Até 10 tentativas de login por minuto, por IP.
 builder.Services.AddRateLimiter(options =>
@@ -52,12 +65,6 @@ builder.Services.AddRateLimiter(options =>
             }));
 });
 
-//   Checagem do User Secrets.
-var userSecretsId = builder.Configuration["UserSecretsId"];
-
-if (!string.IsNullOrWhiteSpace(userSecretsId))
-    builder.Configuration.AddUserSecrets(userSecretsId);
-
 //  Enums como texto no JSON dos controllers.
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -66,7 +73,6 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
-builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<SqlExceptionHandler>();
@@ -74,6 +80,9 @@ builder.Services.AddExceptionHandler<SqlExceptionHandler>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<CompeticaoMappingProfile>());
 builder.Services.AddSingleton<IUnitOfWork, UnitOfWorkSqlServer>();
 builder.Services.AddScoped<ICompeticaoService, CompeticaoService>();
+
+builder.Services.AddSingleton<IPepperProvider, ConfigurationPepperProvider>();
+builder.Services.AddSingleton<IPasswordHasher, Argon2IdPasswordHasher>();
 
 var app = builder.Build();
 
