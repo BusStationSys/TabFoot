@@ -2,17 +2,15 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>tabfoot-api-development</UserSecretsId>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <NoWarn>1701;1702;IDE0290</NoWarn>
+    <NoWarn>1701;1702;IDE0063;IDE0290</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <NoWarn>1701;1702;IDE0290</NoWarn>
+    <NoWarn>1701;1702;IDE0063;IDE0290</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

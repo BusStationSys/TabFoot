@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using ARVTech.DataAccess.Infrastructure.UnitOfWork.Interfaces;
@@ -9,6 +10,11 @@ using ARVTech.Shared.Security.Implementations;
 using ARVTech.Shared.Security.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using TabFoot.Api.Handlers;
 
