@@ -4,17 +4,10 @@ Copie este arquivo como `docs/screens/<feature>.md` e preencha. O comportamento 
 
 - **Para que serve:** [uma frase]
 - **Pasta da feature:** `[nome-em-ingles]`
-- **Rota da API:** `[/api/...]`
 - **Modos:** consulta, leitura, inclusão, edição, relatório [apague os que não existem]
 - **Menu:** [texto e posição]
 
 ## Consulta
-
-Filtros:
-
-| Filtro | Campo | Como busca |
-|---|---|---|
-| | | contém / igual / período |
 
 Colunas do grid:
 
@@ -22,15 +15,13 @@ Colunas do grid:
 |---|---|---|
 | | | |
 
-Ordem inicial: [campo e direção]
-
 ## Formulário
 
 Aba **Dados**:
 
-| Rótulo | Campo | Controle | Obrigatório | Valor inicial | Regra |
-|---|---|---|---|---|---|
-| | | | | | |
+| Rótulo | Campo | Controle | Valor inicial |
+|---|---|---|---|
+| | | | |
 
 Outras abas:
 

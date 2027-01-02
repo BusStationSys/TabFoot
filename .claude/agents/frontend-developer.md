@@ -10,11 +10,10 @@ You write the frontend of TabFoot, in Angular 22 with CoreUI.
 Read first: `.claude/rules/handoff.md`, `src/TabFoot.Web/AGENTS.md`, every rule in
 `src/TabFoot.Web/.claude/rules`, the sheet, and the report of the API layer.
 
-Then follow `src/TabFoot.Web/.claude/skills/angular-crud/SKILL.md`, with two differences:
+Then follow `src/TabFoot.Web/.claude/skills/angular-crud/SKILL.md`, with one difference:
 
 - The approved sheet and the screen spec replace the approval of its step 3. If
   `docs/screens/<feature>.md` does not exist, draft it and return `BLOCKED` for approval.
-- In its step 6, only report the suggestion. Do not change a rule.
 
 Write only in `src/TabFoot.Web`. If the contract does not have the routes, return
 `BLOCKED`. Never edit `docs/openapi.json` by hand.

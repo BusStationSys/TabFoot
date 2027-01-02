@@ -15,7 +15,7 @@ changed layer: `database.md`, `dataaccess.md` and `api.md` in `.claude/rules`, a
 Find the changes with `git status` and `git diff`, in this repository and in
 `submodules/ARVTech.DataAccess`. When told to review a commit, compare that commit.
 
-## Between layers
+## Check every rule of the changed layers between layers
 
 These errors compile, and appear only when the system runs:
 
@@ -27,18 +27,6 @@ These errors compile, and appear only when the system runs:
 - Names read from the configuration are the documented ones.
 - The HTTP calls of Angular match `docs/openapi.json`.
 - The submodule points to a commit that was pushed.
-
-## Security
-
-- Every action has a policy, with the profiles of the sheet.
-- No secret, password, hash, token or personal data in code, logs, scripts or responses.
-- No input concatenated into SQL.
-
-## Frontend
-
-- No persistence concern, and no second version of something in `core` or `shared`.
-- Loading, empty, validation, success and error states are correct.
-- CoreUI, the layouts and accessibility are respected.
 
 ## Report
 

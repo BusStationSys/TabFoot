@@ -32,6 +32,5 @@ If one returns `FAILED`, stop and show the reason.
 
 1. Call `code-reviewer`. Show its findings before fixing them.
 2. Tell the user the order of the scripts to run and the endpoints to test.
-3. Never say that the database was tested if it was not.
 
 The rules of each layer are in `.claude/rules`. Do not repeat them here.

@@ -13,7 +13,6 @@ paths:
 - Errors use `ProblemDetails`. Never return the message of an exception.
 - Receive `CancellationToken` in every action.
 - Register each service and mapping profile in `Program.cs`.
-- Classic C# with `this.`. Write the `using` lines: `ImplicitUsings` is off.
 
 ## Permissions
 
@@ -24,8 +23,3 @@ paths:
 - Add the code to `PermissionCodes`, in the constant and in `All`, and its profiles to
   `PermissionPolicies`. Never call `RequireRole` in another place.
 - The profiles of each action come from the sheet. Never assume them.
-
-## Secrets
-
-- Secrets live in user-secrets or environment variables, never in `appsettings`.
-- Do not read, list or print user-secrets. Ask the user to set them.

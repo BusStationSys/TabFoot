@@ -27,11 +27,9 @@ export class CompetitionApiService {
   private readonly api = inject(ApiService);
 
   getAll(): Observable<CompetitionResponse[]> {
-    return this.api.get<CompetitionResponse[]>('competitions');
+    return this.api.get<CompetitionResponse[]>('competicoes');
   }
 }
 ```
 
-When a contract is unavailable, build only contract-independent infrastructure
-and isolated visual states. Mocks must be isolated, explicitly temporary and
-never presented as API facts.
+If the contract is missing, stop and ask.

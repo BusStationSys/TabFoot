@@ -19,6 +19,3 @@ Run one stage at a time. Stop at each gate and wait for the user.
 - To fix a finding, call the agent of that layer. Do not fix it in this conversation.
 - At each gate, show in Portuguese what was done, what was not tested and what you need.
 - To resume, read the sheet and the existing files to find the stage.
-
-Commit only when asked. The DataAccess commit comes first, then TabFoot with the updated
-submodule.

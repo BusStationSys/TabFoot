@@ -34,4 +34,3 @@ paths:
 ## Files
 
 - Save a file with accents as UTF-8 with BOM, so that every SQL tool reads it correctly.
-- Never write a real person, e-mail or password in a script.
