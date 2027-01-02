@@ -1,12 +1,12 @@
 ﻿namespace TabFoot.Api.Security
 {
+    using System.Threading;
+    using System.Threading.Tasks;
     using ARVTech.DataAccess.Service.TabFoot.Interfaces;
     using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.DependencyInjection;
     using Microsoft.Extensions.Hosting;
     using Microsoft.Extensions.Logging;
-    using System.Threading;
-    using System.Threading.Tasks;
 
     public class InitialAdministratorHostedService : IHostedService
     {
@@ -26,10 +26,12 @@
         public async Task StartAsync(CancellationToken cancellationToken)
         {
             var email = this._configuration["AdministradorInicial:Email"];
-            var senha = this._configuration["AdministradorInicial:Senha"];
+            var username = this._configuration["AdministradorInicial:Username"];
+            var password = this._configuration["AdministradorInicial:Password"];
 
             if (string.IsNullOrWhiteSpace(email) ||
-                string.IsNullOrWhiteSpace(senha))
+                string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(password))
                 return;
 
             using (var scope = this._serviceScopeFactory.CreateScope())
@@ -37,7 +39,8 @@
                 var wasCreated = await scope.ServiceProvider.GetRequiredService<IUsuarioService>().CreateInitialAdministratorAsync(
                     this._configuration["AdministradorInicial:Nome"] ?? "Administrador",
                     email,
-                    senha,
+                    this._configuration["AdministradorInicial:Username"] ?? "Admin",
+                    password,
                     cancellationToken);
 
                 if (wasCreated)
