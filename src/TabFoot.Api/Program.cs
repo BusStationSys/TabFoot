@@ -17,6 +17,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using TabFoot.Api.Handlers;
+using TabFoot.Api.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -48,12 +49,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
 });
 
 //  Tudo exigirá Login, exceto o que tiver [AllowAnonymous].
-builder.Services.AddAuthorizationBuilder().SetFallbackPolicy(
-    new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
-        .AddPolicy("GerenciarUsuarios", policy => policy.RequireRole("Administrador"))
-        .AddPolicy("ExcluirCadastros", policy => policy.RequireRole("Administrador"))
-        .AddPolicy("GerenciarCadastros", policy => policy.RequireRole("Administrador", "Organizador"))
-        .AddPolicy("LancarResultados", policy => policy.RequireRole("Administrador", "Organizador", "Mesario"));
+builder.Services.AddAuthorizationBuilder().SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build()).AddPermissionPolicies();
 
 //  Até 10 tentativas de login por minuto, por IP.
 builder.Services.AddRateLimiter(options =>
@@ -82,9 +78,16 @@ builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<SqlExceptionHandler>();
 
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<CompeticaoMappingProfile>());
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddProfile<CompeticaoMappingProfile>();
+    cfg.AddProfile<UsuarioMappingProfile>();
+});
+
 builder.Services.AddSingleton<IUnitOfWork, UnitOfWorkSqlServer>();
 builder.Services.AddScoped<ICompeticaoService, CompeticaoService>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddHostedService<InitialAdministratorHostedService>();
 
 builder.Services.AddSingleton<IPepperProvider>(new PepperProvider(builder.Configuration["Security:Pepper"]));
 builder.Services.AddSingleton<IPasswordHasher, Argon2IdPasswordHasher>();
