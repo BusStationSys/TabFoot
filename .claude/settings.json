@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(npm run build)",
+      "Bash(npm test *)",
+      "PowerShell(dotnet build *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm test *)"
+    ],
+    "ask": [
+      "Edit(/src/TabFoot.Web/package.json)",
+      "Edit(/src/TabFoot.Web/package-lock.json)",
+      "Edit(/src/TabFoot.Web/angular.json)",
+      "Edit(/src/TabFoot.Web/tsconfig*.json)",
+      "Edit(/**/*.csproj)",
+      "Bash(dotnet add *)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm update *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git reset *)",
+      "Bash(git clean *)",
+      "Bash(git submodule *)",
+      "Bash(rm *)",
+      "PowerShell(dotnet add *)",
+      "PowerShell(npm install *)",
+      "PowerShell(npm i *)",
+      "PowerShell(npm update *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git push *)",
+      "PowerShell(git reset *)",
+      "PowerShell(git clean *)",
+      "PowerShell(git submodule *)",
+      "PowerShell(Remove-Item *)"
+    ],
+    "deny": [
+      "Read(~/AppData/Roaming/Microsoft/UserSecrets/**)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(dotnet user-secrets *)",
+      "Bash(sqlcmd *)",
+      "PowerShell(dotnet user-secrets *)",
+      "PowerShell(sqlcmd *)",
+      "PowerShell(Invoke-Sqlcmd *)"
+    ]
+  }
+}

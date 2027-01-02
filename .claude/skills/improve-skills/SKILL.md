@@ -13,7 +13,10 @@ description: Turns a correction made by the user into a lasting rule of the gene
 
 ## 2. Choose the place
 
-- One layer: the skill of that layer.
+- One layer of the backend: `database.md`, `dataaccess.md` or `api.md` in `.claude/rules/`.
+- What an agent reads, writes or checks: `.claude/agents/<agent>.md`.
+- What agents send to each other: `.claude/rules/handoff.md`.
+- Order of the stages: the `entity-crud` skill.
 - Every screen: `src/TabFoot.Web/.claude/rules/`.
 - One screen: `src/TabFoot.Web/docs/screens/<feature>.md`.
 - Anything a build, test or linter can check: prefer the check to a written rule.

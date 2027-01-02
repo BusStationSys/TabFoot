@@ -7,18 +7,18 @@ description: Coordinates the complete generation of a TabFoot entity, from the d
 
 Run one stage at a time. Stop at each gate and wait for the user.
 
-1. **Backend:** follow the `backend-entity` skill.
-   Gate: the solution builds and the user confirmed the endpoints on the database.
-2. **Contract:** ask the user to run the API and update
-   `src/TabFoot.Web/docs/openapi.json`. Never edit this file by hand.
-   Gate: the file has the routes of the new entity.
-3. **Screens:** read `src/TabFoot.Web/AGENTS.md`, then follow
-   `src/TabFoot.Web/.claude/skills/angular-crud/SKILL.md`.
-   Gate: the frontend build and tests pass.
-4. **Review:** check the frontend changes against
-   `src/TabFoot.Web/.claude/agents/code-reviewer.md`, and the backend changes against the
-   rules of `backend-entity`. Report the findings before fixing them.
-5. **Learn:** if the user corrected anything, follow the `improve-skills` skill.
+| Stage | Who | Gate |
+|---|---|---|
+| 1. Sheet and backend | `backend-entity` skill | The solution builds, and the user confirmed the endpoints on the database |
+| 2. Contract | The user runs the API and updates `src/TabFoot.Web/docs/openapi.json`. Never edit it by hand | The file has the routes of the entity |
+| 3. Screens | `frontend-developer` agent | The user approved the screen spec, and the build and tests pass |
+| 4. Review | `code-reviewer` agent, on all layers | The user decided what to fix |
+| 5. Learn | `improve-skills` skill, if the user corrected anything | The user approved the change |
 
-Commit only when asked. The DataAccess commit comes first, then TabFoot with the
-updated submodule.
+- Send each agent the path of the sheet and the report of the previous layer.
+- To fix a finding, call the agent of that layer. Do not fix it in this conversation.
+- At each gate, show in Portuguese what was done, what was not tested and what you need.
+- To resume, read the sheet and the existing files to find the stage.
+
+Commit only when asked. The DataAccess commit comes first, then TabFoot with the updated
+submodule.
