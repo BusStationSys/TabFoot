@@ -10,26 +10,11 @@ backend DTOs.
 - Build feature API services on the shared `ApiService`. It centralizes the URL and
   offers typed `get`, `post`, `put` and `delete`.
 - The base URL lives in `API_CONFIG` (default `/api`). Never hardcode it elsewhere.
-- `authInterceptor` adds the bearer token to API requests only.
-  `api-error-interceptor` normalizes transport errors without logging payloads.
-  Reuse both. Do not repeat their work in features.
+- `unauthorizedInterceptor` ends the session on a 401. Reuse them. Do not repeat their
+work in features.
 - Confirm verb, route, payload and response codes before writing a service.
 - Type requests and responses. Preserve confirmed API property names.
 - Represent loading, success, empty, validation and error states.
 - A read-only contract produces a read-only feature.
-
-Pattern for a feature service (the route and type are illustrative, not a
-confirmed contract):
-
-```ts
-@Service()
-export class CompetitionApiService {
-  private readonly api = inject(ApiService);
-
-  getAll(): Observable<CompetitionResponse[]> {
-    return this.api.get<CompetitionResponse[]>('competicoes');
-  }
-}
-```
 
 If the contract is missing, stop and ask.

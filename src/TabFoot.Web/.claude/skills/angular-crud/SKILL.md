@@ -34,9 +34,6 @@ their structure, names and tests. Change only what the new entity requires.
 
 ## 3. Propose
 
-If `.claude/rules/layout.md` says the layout is not approved, follow what it says before
-generating.
-
 Show a short list: endpoints found, screens, files to create or change, and doubts.
 Wait for approval.
 
@@ -59,15 +56,3 @@ Create only what is required inside `src/app/features/<feature>/`:
 2. Run `npm test -- --watch=false` and fix what this change broke.
 3. Compare the result with the spec, item by item.
 4. Report the files, the endpoints used, the results and the limitations.
-
-## 6. Learn from corrections
-
-When the user corrects something that would also apply to other screens, fix it and
-propose the one-line change to the right file, then wait for approval:
-
-- Behavior of every screen: `.claude/rules/screens.md`
-- Look: `.claude/rules/layout.md`
-- Only this screen: `docs/screens/<feature>.md`
-- Order of work: this skill
-
-Prefer changing an existing line to adding a new one.

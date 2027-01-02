@@ -15,7 +15,9 @@ changed layer: `database.md`, `dataaccess.md` and `api.md` in `.claude/rules`, a
 Find the changes with `git status` and `git diff`, in this repository and in
 `submodules/ARVTech.DataAccess`. When told to review a commit, compare that commit.
 
-## Check every rule of the changed layers between layers
+Check every rule of the changed layers.
+
+## Between layers
 
 These errors compile, and appear only when the system runs:
 

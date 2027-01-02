@@ -2,6 +2,8 @@
 
 Copie este arquivo como `docs/screens/<feature>.md` e preencha. O comportamento padrão está em `.claude/rules/screens.md`: escreva aqui só o que é próprio desta tela.
 
+Os dados, filtros, regras e permissões ficam na ficha da entidade: `docs/entities/<entidade>.md`, na raiz do repositório.
+
 - **Para que serve:** [uma frase]
 - **Pasta da feature:** `[nome-em-ingles]`
 - **Modos:** consulta, leitura, inclusão, edição, relatório [apague os que não existem]
