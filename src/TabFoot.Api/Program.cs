@@ -92,6 +92,8 @@ builder.Services.AddHostedService<InitialAdministratorHostedService>();
 builder.Services.AddSingleton<IPepperProvider>(new PepperProvider(builder.Configuration["Security:Pepper"]));
 builder.Services.AddSingleton<IPasswordHasher, Argon2IdPasswordHasher>();
 
+builder.Services.AddSingleton<JwtTokenGenerator>();
+
 var app = builder.Build();
 
 app.UseExceptionHandler();
