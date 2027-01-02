@@ -10,8 +10,10 @@ backend DTOs.
 - Build feature API services on the shared `ApiService`. It centralizes the URL and
   offers typed `get`, `post`, `put` and `delete`.
 - The base URL lives in `API_CONFIG` (default `/api`). Never hardcode it elsewhere.
-- `unauthorizedInterceptor` ends the session on a 401. Reuse them. Do not repeat their
-work in features.
+- `authInterceptor` adds the bearer token to API requests only.
+  `api-error-interceptor` normalizes transport errors without logging payloads.
+  `unauthorizedInterceptor` ends the session on a 401. Reuse them. Do not repeat their
+  work in features.
 - Confirm verb, route, payload and response codes before writing a service.
 - Type requests and responses. Preserve confirmed API property names.
 - Represent loading, success, empty, validation and error states.

@@ -13,6 +13,7 @@ paths:
 - Errors use `ProblemDetails`. Never return the message of an exception.
 - Receive `CancellationToken` in every action.
 - Register each service and mapping profile in `Program.cs`.
+- Write the `using` lines: `ImplicitUsings` is off.
 
 ## Permissions
 
